@@ -49,8 +49,8 @@ _CYCLE_ERRORS = (subprocess.CalledProcessError, RuntimeError, OSError, ValueErro
 MUTTER_DISPLAY_NAME = "org.gnome.Mutter.DisplayConfig"
 MUTTER_DISPLAY_PATH = "/org/gnome/Mutter/DisplayConfig"
 
-BUS_NAME = "io.github.hajunlee213.CamTone"
-OBJECT_PATH = "/io/github/hajunlee213/CamTone"
+BUS_NAME = "io.github.hjlee213.CamTone"
+OBJECT_PATH = "/io/github/hjlee213/CamTone"
 PAUSED_ERROR = f"{BUS_NAME}.Paused"
 
 # Property name -> D-Bus signature. Read-only; the daemon owns the values.

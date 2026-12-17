@@ -17,13 +17,13 @@ warn() { echo -e "${YELLOW}[WARN]${NC} $*"; }
 
 : "${HOME:?HOME 환경 변수가 설정되어 있지 않습니다}"
 
-EXTENSION_UUID="camtone@hajunlee213.github.io"
-PREV_EXTENSION_UUID="camtone@hajun.github.io"  # v0.1.10의 uuid
-LEGACY_PSR_UUID="webcam-als-rgb-psr@hajun.github.io"
+EXTENSION_UUID="camtone@hjlee213.github.io"
+PREV_EXTENSION_UUID="camtone-prev@hjlee213.github.io"  # v0.1.10의 uuid
+LEGACY_PSR_UUID="webcam-als-rgb-psr@hjlee213.github.io"
 SERVICE_NAME="camtone.service"
 SCHEMA_FILE="org.gnome.shell.extensions.camtone.gschema.xml"
 # v0.1.10 이전 이름(webcam-as-als-rgb)도 함께 정리한다.
-OLD_EXTENSION_UUID="webcam-als-rgb@hajun.github.io"
+OLD_EXTENSION_UUID="webcam-als-rgb@hjlee213.github.io"
 OLD_SERVICE_NAME="webcam-als-rgb.service"
 OLD_SCHEMA_FILE="org.gnome.shell.extensions.webcam-als-rgb.gschema.xml"
 OLD_DESKTOP_NAME="webcam-als-rgb-prefs.desktop"

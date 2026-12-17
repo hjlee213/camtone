@@ -39,12 +39,12 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 : "${HOME:?HOME 환경 변수가 설정되어 있지 않습니다}"
 
-EXTENSION_UUID="camtone@hajunlee213.github.io"
+EXTENSION_UUID="camtone@hjlee213.github.io"
 # v0.1.10에서 쓴 uuid (도메인이 계정과 달라 v0.1.11에서 바꿈). 설정 경로는 같으므로 확장만 지운다.
-PREV_EXTENSION_UUID="camtone@hajun.github.io"
-LEGACY_PSR_UUID="webcam-als-rgb-psr@hajun.github.io"
+PREV_EXTENSION_UUID="camtone-prev@hjlee213.github.io"
+LEGACY_PSR_UUID="webcam-als-rgb-psr@hjlee213.github.io"
 # v0.1.10 이전 이름 (webcam-as-als-rgb). 설치 때 정리하고 설정을 새 이름으로 옮긴다.
-OLD_EXTENSION_UUID="webcam-als-rgb@hajun.github.io"
+OLD_EXTENSION_UUID="webcam-als-rgb@hjlee213.github.io"
 OLD_SERVICE_NAME="webcam-als-rgb.service"
 OLD_SCHEMA_FILE="org.gnome.shell.extensions.webcam-als-rgb.gschema.xml"
 OLD_DATA_DIR="$HOME/.local/share/webcam-als-rgb"

@@ -81,14 +81,14 @@ cd /path/to/camtone
 | Python 패키지 | `~/.local/share/camtone/camtone/` |
 | 실행 파일 | `~/.local/bin/camtone` (패키지를 `python3 -m camtone`로 실행하는 셸 스크립트) |
 | systemd 사용자 유닛 | `~/.config/systemd/user/camtone.service` |
-| GNOME Shell 확장 | `~/.local/share/gnome-shell/extensions/camtone@hajunlee213.github.io/` |
+| GNOME Shell 확장 | `~/.local/share/gnome-shell/extensions/camtone@hjlee213.github.io/` |
 | GSettings 스키마 | 확장 폴더의 `schemas/` 와 `~/.local/share/glib-2.0/schemas/` 두 곳 |
 
 설치 후 **Wayland에서는 로그아웃 후 다시 로그인해야** 새 확장이 로드됩니다.
 
 > 서비스는 **로그인 시 자동으로 뜨지 않습니다.** 유닛에 `[Install]` 섹션이 없고 `systemctl --user enable`을 하지 않기 때문입니다. 켜고 끄는 일은 확장의 토글이 맡습니다.
 
-이전 버전의 확장(`webcam-als-rgb-psr@hajun.github.io`, `webcam-als-rgb@hajun.github.io`, v0.1.10의 `camtone@hajun.github.io`)이나 수동으로 만든 유닛이 있으면 설치 중에 정지·비활성화하고 제거합니다. 저장된 설정은 그대로 이어집니다.
+이전 버전의 확장(`webcam-als-rgb-psr@hjlee213.github.io`, `webcam-als-rgb@hjlee213.github.io`, v0.1.10의 `camtone-prev@hjlee213.github.io`)이나 수동으로 만든 유닛이 있으면 설치 중에 정지·비활성화하고 제거합니다. 저장된 설정은 그대로 이어집니다.
 
 ### 3.2 개발용 설치 (`--dev`)
 
@@ -204,18 +204,18 @@ journalctl --user -u camtone --since today
 systemctl --user status camtone.service
 ```
 
-D-Bus 인터페이스(세션 버스 `io.github.hajunlee213.CamTone`)로 현재 상태를 확인할 수도 있습니다.
+D-Bus 인터페이스(세션 버스 `io.github.hjlee213.CamTone`)로 현재 상태를 확인할 수도 있습니다.
 
 ```bash
 gdbus introspect --session \
-  --dest io.github.hajunlee213.CamTone \
-  --object-path /io/github/hajunlee213/CamTone
+  --dest io.github.hjlee213.CamTone \
+  --object-path /io/github/hjlee213/CamTone
 
 # 지금 바로 측정
 gdbus call --session \
-  --dest io.github.hajunlee213.CamTone \
-  --object-path /io/github/hajunlee213/CamTone \
-  --method io.github.hajunlee213.CamTone.MeasureNow
+  --dest io.github.hjlee213.CamTone \
+  --object-path /io/github/hjlee213/CamTone \
+  --method io.github.hjlee213.CamTone.MeasureNow
 ```
 
 주요 속성은 `State`(`running`, `paused-locked`, `paused-sleep`, `paused-display-off`, `paused-battery`, `camera-busy`), `EvLog`, `AmbientCct`, `TargetBrightness`, `TargetCct`, `LastMeasured`, `NextMeasureIn`, `BrightnessBackend`(`shell`, `logind`, `none`)입니다.
@@ -357,4 +357,4 @@ camtone --once --dry-run
 
 ## 11. 라이선스
 
-[GNU GPL v3.0](LICENSE)(GPL-3.0-or-later). 이 프로젝트는 같은 라이선스의 [gnome-adaptive-tone](https://github.com/hajunlee213/gnome-adaptive-tone)에서 일부 코드(고정 야간 스케줄, 설정 창 구조, PSR 갱신기)를 가져왔습니다.
+[GNU GPL v3.0](LICENSE)(GPL-3.0-or-later). 이 프로젝트는 같은 라이선스의 [gnome-adaptive-tone](https://github.com/hjlee213/gnome-adaptive-tone)에서 일부 코드(고정 야간 스케줄, 설정 창 구조, PSR 갱신기)를 가져왔습니다.

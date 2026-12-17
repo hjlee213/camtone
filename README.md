@@ -79,14 +79,14 @@ Install locations:
 | Python package | `~/.local/share/camtone/camtone/` |
 | Launcher | `~/.local/bin/camtone` (shell script that runs `python3 -m camtone`) |
 | systemd user unit | `~/.config/systemd/user/camtone.service` |
-| GNOME Shell extension | `~/.local/share/gnome-shell/extensions/camtone@hajunlee213.github.io/` |
+| GNOME Shell extension | `~/.local/share/gnome-shell/extensions/camtone@hjlee213.github.io/` |
 | GSettings schema | The extension's `schemas/` folder and `~/.local/share/glib-2.0/schemas/` |
 
 **On Wayland, log out and log back in** after installing so the shell loads the new extension.
 
 > The service **does not start at login by itself.** The unit has no `[Install]` section and is never `systemctl --user enable`d. The extension's toggle starts and stops it.
 
-Older extensions (`webcam-als-rgb-psr@hajun.github.io`, `webcam-als-rgb@hajun.github.io`, and v0.1.10's `camtone@hajun.github.io`) and manually created units are stopped, disabled and removed during installation. Your saved settings carry over.
+Older extensions (`webcam-als-rgb-psr@hjlee213.github.io`, `webcam-als-rgb@hjlee213.github.io`, and v0.1.10's `camtone-prev@hjlee213.github.io`) and manually created units are stopped, disabled and removed during installation. Your saved settings carry over.
 
 ### 3.2 Development install (`--dev`)
 
@@ -202,18 +202,18 @@ journalctl --user -u camtone --since today
 systemctl --user status camtone.service
 ```
 
-The D-Bus interface (session bus, `io.github.hajunlee213.CamTone`) exposes the current state:
+The D-Bus interface (session bus, `io.github.hjlee213.CamTone`) exposes the current state:
 
 ```bash
 gdbus introspect --session \
-  --dest io.github.hajunlee213.CamTone \
-  --object-path /io/github/hajunlee213/CamTone
+  --dest io.github.hjlee213.CamTone \
+  --object-path /io/github/hjlee213/CamTone
 
 # Measure right now
 gdbus call --session \
-  --dest io.github.hajunlee213.CamTone \
-  --object-path /io/github/hajunlee213/CamTone \
-  --method io.github.hajunlee213.CamTone.MeasureNow
+  --dest io.github.hjlee213.CamTone \
+  --object-path /io/github/hjlee213/CamTone \
+  --method io.github.hjlee213.CamTone.MeasureNow
 ```
 
 Main properties: `State` (`running`, `paused-locked`, `paused-sleep`, `paused-display-off`, `paused-battery`, `camera-busy`), `EvLog`, `AmbientCct`, `TargetBrightness`, `TargetCct`, `LastMeasured`, `NextMeasureIn`, `BrightnessBackend` (`shell`, `logind`, `none`).
@@ -355,6 +355,6 @@ To tune accuracy for another place, light or camera:
 
 ## 11. License
 
-[GNU GPL v3.0](LICENSE) (GPL-3.0-or-later). Parts of this project (fixed night schedule, preferences window structure, PSR refresher) come from [gnome-adaptive-tone](https://github.com/hajunlee213/gnome-adaptive-tone), under the same license.
+[GNU GPL v3.0](LICENSE) (GPL-3.0-or-later). Parts of this project (fixed night schedule, preferences window structure, PSR refresher) come from [gnome-adaptive-tone](https://github.com/hjlee213/gnome-adaptive-tone), under the same license.
 
-Questions and bug reports are welcome in the [issue tracker](https://github.com/hajunlee213/camtone/issues).
+Questions and bug reports are welcome in the [issue tracker](https://github.com/hjlee213/camtone/issues).

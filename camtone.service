@@ -7,7 +7,7 @@ StartLimitBurst=5
 
 [Service]
 Type=dbus
-BusName=io.github.hajunlee213.CamTone
+BusName=io.github.hjlee213.CamTone
 ExecStart=%h/.local/bin/camtone
 Restart=on-failure
 RestartSec=5s

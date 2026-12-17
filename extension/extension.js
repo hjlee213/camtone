@@ -17,9 +17,9 @@ const sprintf = (fmt, ...args) => {
 
 // Contract with the Python daemon (INT-07) and the systemd unit (INT-06).
 const UNIT_NAME = 'camtone.service';
-const DAEMON_NAME = 'io.github.hajunlee213.CamTone';
-const DAEMON_PATH = '/io/github/hajunlee213/CamTone';
-const DAEMON_IFACE = 'io.github.hajunlee213.CamTone';
+const DAEMON_NAME = 'io.github.hjlee213.CamTone';
+const DAEMON_PATH = '/io/github/hjlee213/CamTone';
+const DAEMON_IFACE = 'io.github.hjlee213.CamTone';
 
 const SYSTEMD_NAME = 'org.freedesktop.systemd1';
 const SYSTEMD_PATH = '/org/freedesktop/systemd1';
@@ -30,7 +30,7 @@ const SYSTEMD_UNIT_IFACE = 'org.freedesktop.systemd1.Unit';
 const CONFLICT_UUIDS = [
     'night-light-slider-updated@vilsbeg.codeberg.org',
     'adaptive-brightness@dmy3k.github.io',
-    'adaptivetone@hajun.github.io',
+    'adaptivetone@hjlee213.github.io',
 ];
 
 // GNOME 45-47 export ExtensionState.ENABLED; GNOME 48+ exports ExtensionState.ACTIVE.
